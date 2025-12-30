@@ -4,7 +4,7 @@ export class Validator {
       throw new Error("[ERROR] 숫자 3자리를 입력해주세요.")
     }
 
-    if (!string.match(/D/)) {
+    if (/\D/.test(string)) {
       throw new Error("[ERROR] 숫자로 입력해주세요.")
     }
   }
