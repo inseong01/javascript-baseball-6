@@ -10,11 +10,11 @@ export class Validator {
   }
 
   static restartGameNumber(string) {
-    if (string.trim() !== 1 || string.trim() !== 2) {
+    if (string.trim() !== '1' && string.trim() !== '2') {
       throw new Error("[ERROR] 1 또는 2를 입력해주세요.")
     }
 
-    if (!string.match(/D/)) {
+    if (/\D/.test(string)) {
       throw new Error("[ERROR] 숫자 1 또는 2로 입력해주세요.")
     }
   }
