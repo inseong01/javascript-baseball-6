@@ -1,6 +1,8 @@
 export class Validator {
   static userBaseballNumber(string) {
-    if (string.trim().length !== 3) {
+    string = string.trim()
+
+    if (string.length !== 3) {
       throw new Error("[ERROR] 숫자 3자리를 입력해주세요.")
     }
 
@@ -10,7 +12,9 @@ export class Validator {
   }
 
   static restartGameNumber(string) {
-    if (string.trim() !== '1' && string.trim() !== '2') {
+    string = string.trim()
+
+    if (string !== '1' && string !== '2') {
       throw new Error("[ERROR] 1 또는 2를 입력해주세요.")
     }
 
