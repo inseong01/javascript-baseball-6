@@ -46,6 +46,10 @@ export class BaseBall {
     return balls
   }
 
+  isMatched(strings) {
+    return strings === this.#myNumbers
+  }
+
   getNumbers() {
     return this.#myNumbers
   }
