@@ -3,9 +3,13 @@ import { BaseBall } from "../model/baseball.js"
 import { Validator } from "../Utility/Validator.js"
 
 export class Game {
+  #computer
+
+  #user
+
   constructor(input, output) {
-    this.computer = undefined
-    this.user = undefined
+    this.#computer = undefined
+    this.#user = undefined
     this.input = input
     this.output = output
   }
@@ -13,7 +17,7 @@ export class Game {
   startGame() {
     this.output.print('숫자 야구 게임을 시작합니다.')
     const computerNumbers = this.#generatedComputerNumber()
-    this.computer = new BaseBall(computerNumbers)
+    this.#computer = new BaseBall(computerNumbers)
   }
 
   #generatedComputerNumber() {
@@ -33,28 +37,26 @@ export class Game {
     try {
       const userNumber = await this.input.getInput('숫자를 입력해주세요 : ')
       Validator.userBaseballNumber(userNumber)
-      this.user = new BaseBall(userNumber.trim())
+      this.#user = new BaseBall(userNumber.trim())
     } catch (err) {
       throw new Error(err)
     }
   }
 
   matchResult() {
-    const userNumber = this.user.getNumbers()
-    const resultMessage = this.computer.matchResultWith(userNumber)
+    const userNumber = this.#user.getNumbers()
+    const resultMessage = this.#computer.matchResultWith(userNumber)
     this.output.print(resultMessage)
   }
 
-  gameResult() {
-    const userNumber = this.user.getNumbers()
-    const isMatched = this.computer.isMatched(userNumber)
+  async gameResult() {
+    const userNumber = this.#user.getNumbers()
+    const isMatched = this.#computer.isMatched(userNumber)
 
     if (isMatched) {
       this.output.print("3개의 숫자를 모두 맞히셨습니다! 게임 종료")
-      return this.getRestartDecision()
+      await this.getRestartDecision()
     }
-
-    return this.getUserNumber()
   }
 
   async getRestartDecision() {
@@ -62,17 +64,29 @@ export class Game {
       const res = await this.input.getInput('게임을 새로 시작하려면 1, 종료하려면 2를 입력하세요.')
       Validator.restartGameNumber(res);
 
-      if (res.trim() === '2') return
+      if (res.trim() === '1') {
+        this.#reset()
+      }
 
-      this.#reset()
-      return this.startGame()
     } catch (err) {
       throw new Error(err)
     }
   }
 
-  #reset() {
-    this.computer = undefined
-    this.user = undefined
+  async #reset() {
+    this.#computer = undefined
+    this.#user = undefined
+    this.startGame()
+    await this.roundPlay()
+  }
+
+  async roundPlay() {
+    await this.getUserNumber()
+
+    this.matchResult()
+
+    await this.gameResult()
+
+    await this.roundPlay()
   }
 }
