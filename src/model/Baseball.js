@@ -1,19 +1,19 @@
 export class BaseBall {
   #myNumbers
 
-  constructor(string) {
-    this.#myNumbers = this.#validate(string)
+  constructor(strings) {
+    this.#myNumbers = this.#validate(strings)
   }
 
-  #validate(string) {
-    if (string.length !== 3) {
+  #validate(strings) {
+    if (strings.length !== 3) {
       throw new Error('[ERROR] 3자리 번호가 아닙니다.')
     }
-    return string
+    return strings
   }
 
   matchResultWith(strings) {
-    const strikes = this.#calculateStrike(string)
+    const strikes = this.#calculateStrike(strings)
     if (strikes > 0) {
       return `${strikes}스트라이크`
     }
